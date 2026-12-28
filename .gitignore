@@ -1,35 +1,43 @@
 # Logs
 logs
 *.log
+pnpm-debug.log*
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-
-# Compiled binary addons (http://nodejs.org/api/addons.html)
-build/Release
-
-# Dependency directories
+# Dependency directories and caches
 node_modules/
+.pnpm-store/
+.npm/
+.eslintcache
+.node_repl_history
 jspm_packages/
+
+# Keep a single lockfile (pnpm-lock.yaml)
+package-lock.json
+yarn.lock
+bun.lockb
+.yarn-integrity
 
 # Distribution directories
 dist/
+build/Release
 
-# Typescript v1 declaration files
+# Typescript declaration files
 typings/
 
-# Optional npm cache directory
-.npm
+# Local environment files
+.env
+.env.*
+!.env.example
 
-# Optional eslint cache
-.eslintcache
-
-# Optional REPL history
-.node_repl_history
-
-# Output of 'npm pack'
+# Local tooling / editor files
+.vite/
+*.tsbuildinfo
 *.tgz
-
-# Yarn Integrity file
-.yarn-integrity
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
