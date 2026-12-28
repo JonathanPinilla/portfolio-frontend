@@ -31,8 +31,10 @@ typings/
 .env
 .env.*
 !.env.example
+.dev.vars*
 
 # Local tooling / editor files
+.wrangler/
 .vite/
 *.tsbuildinfo
 *.tgz

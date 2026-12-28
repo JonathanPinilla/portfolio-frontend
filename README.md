@@ -19,7 +19,7 @@ This repository contains the **frontend code for my personal portfolio webpage**
 ### 🛠️ Tech Stack
 
 - **Framework:** React 19 with TypeScript
-- **Build tool:** Vite 7 (SWC React plugin)
+- **Build tool:** Vite 7 (React plugin)
 - **Styling:** CSS
 - **Linting:** ESLint
 - **Package manager:** [pnpm](https://pnpm.io/)
