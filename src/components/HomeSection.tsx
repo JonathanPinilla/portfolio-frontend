@@ -1,9 +1,12 @@
 import { contact } from "../content/portfolio";
+import { useLocale } from "../i18n/LocaleContext";
 import Terminal from "./terminal/Terminal";
 import { ArrowDownIcon, GitHubIcon, LinkedInIcon } from "./ui/Icons";
 import "./HomeSection.css";
 
 const HomeSection = () => {
+  const { t } = useLocale();
+
   return (
     <section id="home" className="section home" aria-labelledby="home-title">
       <div
@@ -18,10 +21,10 @@ const HomeSection = () => {
       <div className="section__inner home__inner">
         <div className="home__intro">
           <h1 id="home-title" className="home__title">
-            Soy Jonathan Pinilla
+            {t.home.title}
           </h1>
           <p className="home__role">_Software Engineer</p>
-          <ul className="home__socials" aria-label="Social profiles">
+          <ul className="home__socials" aria-label={t.home.socialsLabel}>
             <li>
               <a
                 href={contact.github}
@@ -50,15 +53,13 @@ const HomeSection = () => {
             title="jonathanpf.dev"
             footer={
               <a className="terminal__action" href="#projects">
-                Ver proyectos
+                {t.home.viewProjects}
                 <ArrowDownIcon className="icon--right" />
               </a>
             }
           >
             <p className="terminal__code">
-              &gt; Tengo más de 3 años de experiencia construyendo software.
-              Me enfoco en código claro, buenas decisiones técnicas y aprender
-              constantemente.{" "}
+              &gt; {t.home.intro}{" "}
               <span className="terminal__cursor" aria-hidden="true">
                 |
               </span>

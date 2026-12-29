@@ -1,6 +1,6 @@
 .process-diagram {
   width: 100%;
-  max-width: 75.875rem;
+  max-width: 89.171rem;
   margin-inline: auto;
   overflow-x: auto;
   padding-bottom: var(--space-2);
@@ -10,7 +10,7 @@
 .process-diagram svg {
   display: block;
   width: 100%;
-  min-width: 42.5rem;
+  min-width: 50rem;
   height: auto;
 }
 

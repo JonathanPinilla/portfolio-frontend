@@ -3,15 +3,17 @@
   top: 0;
   left: 0;
   z-index: 1000;
-  width: 100%;
-  pointer-events: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
 }
 
 .site-header nav {
   display: flex;
-  width: fit-content;
+  flex-wrap: wrap;
   max-width: 100%;
-  pointer-events: auto;
 }
 
 .header-button {

@@ -1,10 +1,13 @@
 import { processSteps } from "../../content/portfolio";
+import { useLocale } from "../../i18n/LocaleContext";
 import "./ProcessDiagram.css";
 
 const HEXAGON_WIDTH = 212.49;
 const HEXAGON_HEIGHT = 106.17;
-const STEP_X = [0, 242.84, 485.69, 728.53, 971.38];
-const CONNECTOR_OFFSET = 30.36;
+const CONNECTOR_GAP = 30.36;
+const VIEWBOX_HEIGHT = 212;
+const LOOP_Y = HEXAGON_HEIGHT + 16;
+const LOOP_CONTROL_Y = VIEWBOX_HEIGHT - 16;
 
 const hexagonPoints = (x: number) => {
   const halfHeight = HEXAGON_HEIGHT / 2;
@@ -22,12 +25,23 @@ const hexagonPoints = (x: number) => {
 };
 
 const ProcessDiagram = () => {
+  const { t } = useLocale();
+
+  const stepCount = processSteps.length;
+  const stepOffset = HEXAGON_WIDTH + CONNECTOR_GAP;
+  const totalWidth =
+    stepCount * HEXAGON_WIDTH + (stepCount - 1) * CONNECTOR_GAP;
+  const firstCenterX = HEXAGON_WIDTH / 2;
+  const lastCenterX =
+    (stepCount - 1) * stepOffset + HEXAGON_WIDTH / 2;
+  const loopPath = `M ${lastCenterX} ${LOOP_Y} C ${lastCenterX} ${LOOP_CONTROL_Y} ${firstCenterX} ${LOOP_CONTROL_Y} ${firstCenterX} ${LOOP_Y}`;
+
   return (
     <div className="process-diagram">
       <svg
-        viewBox="0 0 1214 212"
+        viewBox={`0 0 ${totalWidth} ${VIEWBOX_HEIGHT}`}
         role="img"
-        aria-label="Software development lifecycle: Design, Development, Testing, Deployment and Maintenance"
+        aria-label={t.about.processLabel}
       >
         <defs>
           <marker
@@ -43,7 +57,7 @@ const ProcessDiagram = () => {
         </defs>
 
         {processSteps.map((step, index) => {
-          const x = STEP_X[index];
+          const x = index * stepOffset;
           const centerX = x + HEXAGON_WIDTH / 2;
 
           return (
@@ -62,11 +76,11 @@ const ProcessDiagram = () => {
               >
                 {step}
               </text>
-              {index < processSteps.length - 1 ? (
+              {index < stepCount - 1 ? (
                 <line
                   x1={x + HEXAGON_WIDTH}
                   y1={HEXAGON_HEIGHT / 2}
-                  x2={x + HEXAGON_WIDTH + CONNECTOR_OFFSET}
+                  x2={x + HEXAGON_WIDTH + CONNECTOR_GAP}
                   y2={HEXAGON_HEIGHT / 2}
                   stroke="#63ccca"
                   strokeWidth="1.5"
@@ -76,13 +90,15 @@ const ProcessDiagram = () => {
           );
         })}
 
-        <path
-          d="M1104 122 C1104 196 106 196 106 122"
-          fill="none"
-          stroke="#63ccca"
-          strokeWidth="1.5"
-          markerEnd="url(#process-arrow)"
-        />
+        {stepCount > 1 ? (
+          <path
+            d={loopPath}
+            fill="none"
+            stroke="#63ccca"
+            strokeWidth="1.5"
+            markerEnd="url(#process-arrow)"
+          />
+        ) : null}
       </svg>
     </div>
   );

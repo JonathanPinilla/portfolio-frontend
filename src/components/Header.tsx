@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { navItems } from "../content/portfolio";
 import type { SectionId } from "../content/portfolio";
+import { useLocale } from "../i18n/LocaleContext";
 import HeaderButton from "./HeaderButton";
+import LanguageToggle from "./LanguageToggle";
 import "./Header.css";
 
 const Header = () => {
+  const { locale, t } = useLocale();
   const [activeSection, setActiveSection] = useState<SectionId>("home");
 
   useEffect(() => {
@@ -39,16 +42,17 @@ const Header = () => {
 
   return (
     <header className="site-header">
-      <nav aria-label="Primary navigation">
+      <nav aria-label={t.nav.label}>
         {navItems.map((item) => (
           <HeaderButton
             key={item.id}
-            text={item.label}
+            text={item.label[locale]}
             href={`#${item.id}`}
             active={activeSection === item.id}
           />
         ))}
       </nav>
+      <LanguageToggle />
     </header>
   );
 };
