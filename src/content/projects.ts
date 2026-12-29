@@ -11,6 +11,12 @@
  * (60 requests per hour per IP) is reached.
  */
 
+export interface RepositoryLink {
+  /** Short label shown on the link. */
+  label: string;
+  url: string;
+}
+
 export interface Project {
   /** Short unique identifier, also shown in the terminal title. */
   id: string;
@@ -18,8 +24,10 @@ export interface Project {
   title: string;
   /** One or two sentences describing the project. */
   description: string;
-  /** Link to the source repository. */
+  /** Link to the main source repository. */
   repoUrl: string;
+  /** Other repositories that belong to the same project. */
+  relatedRepos?: RepositoryLink[];
   /** Optional link to a live demo; the button is hidden when omitted. */
   liveUrl?: string;
   /** Technologies shown as tags; the first one is highlighted. */
@@ -48,6 +56,16 @@ export const showcaseProjects: Project[] = [
     description:
       "Plataforma full-stack de evaluación de conocimientos en programación: el estudiante recibe un código por correo, presenta un quiz cronometrado y avanza de nivel según su puntaje.",
     repoUrl: "https://github.com/JonathanPinilla/Quisofka-FA",
+    relatedRepos: [
+      {
+        label: "Backend de estudiantes",
+        url: "https://github.com/JonathanPinilla/Quisofka-B",
+      },
+      {
+        label: "Backend de preguntas",
+        url: "https://github.com/JonathanPinilla/Quisofka-BQ",
+      },
+    ],
     tags: ["Angular", "TypeScript", "Spring Boot", "WebFlux", "MongoDB"],
     highlights: [
       "Frontend Angular 15 con Firebase Auth y Angular Material",

@@ -1,9 +1,16 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { showcaseProjects, type Project } from "../content/projects";
 import Terminal from "./terminal/Terminal";
 import SectionHeading from "./ui/SectionHeading";
 import { ArrowDownIcon } from "./ui/Icons";
 import "./ProjectsSection.css";
+
+const ActionLink = ({ href, children }: { href: string; children: ReactNode }) => (
+  <a className="terminal__action" href={href} target="_blank" rel="noreferrer">
+    {children}
+    <ArrowDownIcon className="icon--right" />
+  </a>
+);
 
 const ProjectsSection = () => {
   const [selectedProjectId, setSelectedProjectId] = useState<string>("");
@@ -19,25 +26,14 @@ const ProjectsSection = () => {
         className="projects__detail-terminal"
         footer={
           <div className="projects__actions">
-            <a
-              className="terminal__action"
-              href={project.repoUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Ver repositorio
-              <ArrowDownIcon className="icon--right" />
-            </a>
+            <ActionLink href={project.repoUrl}>Ver repositorio</ActionLink>
+            {project.relatedRepos?.map((repo) => (
+              <ActionLink key={repo.url} href={repo.url}>
+                {repo.label}
+              </ActionLink>
+            ))}
             {project.liveUrl ? (
-              <a
-                className="terminal__action"
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Ver demo
-                <ArrowDownIcon className="icon--right" />
-              </a>
+              <ActionLink href={project.liveUrl}>Ver demo</ActionLink>
             ) : null}
           </div>
         }
