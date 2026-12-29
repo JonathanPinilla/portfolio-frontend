@@ -51,6 +51,5 @@ export const processSteps = [
 export const contact: ContactDetails = {
   email: "jonathan@jonathanpf.dev",
   github: "https://github.com/JonathanPinilla",
-  // Update with the full LinkedIn profile URL when available.
-  linkedin: "https://www.linkedin.com/in/jonathan-pinilla",
+  linkedin: "https://www.linkedin.com/in/jonathan-pinilla-3051261b5/",
 };
