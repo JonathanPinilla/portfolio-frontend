@@ -57,15 +57,23 @@ pnpm dev
 
 ### 🗂️ Showcase Projects from GitHub
 
-The **My projects** section loads your public repositories dynamically from the GitHub API. A repository appears in the portfolio when it carries the GitHub topic **`portfolio-showcase`**:
+The **My projects** section is powered by a static snapshot of your public repositories, so visitors never hit GitHub's unauthenticated API rate limit. A repository appears in the portfolio when it carries the GitHub topic **`portfolio-showcase`**:
 
 ```bash
 gh repo edit OWNER/REPO --add-topic portfolio-showcase
 ```
 
-Or add it from the repository page under **About → Topics**. Remove the topic to hide the project again — no code changes or redeploy needed. Up to 5 flagged repositories are shown, ordered by stars and most recent push.
+Or add it from the repository page under **About → Topics**. Remove the topic to hide the project again. Up to 5 flagged repositories are shown, ordered by stars and most recent push.
 
-The flag name, GitHub username, limit and cache duration live in [`src/config/showcase.ts`](src/config/showcase.ts).
+The snapshot lives in [`src/generated/showcase-projects.json`](src/generated/showcase-projects.json) and is refreshed by the [Sync showcase projects](.github/workflows/sync-showcase.yml) GitHub Actions workflow every hour (and on manual dispatch) using the workflow's `GITHUB_TOKEN`. To refresh it locally:
+
+```bash
+pnpm sync:projects
+```
+
+You can set `GITHUB_TOKEN` (or `GH_TOKEN`) in your environment to use the authenticated rate limit, or trigger the workflow on GitHub with **Actions → Sync showcase projects → Run workflow**.
+
+The flag name, GitHub username and limit live in [`src/config/showcase.ts`](src/config/showcase.ts).
 
 ### 📜 Available Scripts
 

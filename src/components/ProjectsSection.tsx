@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { GITHUB_USERNAME, SHOWCASE_TOPIC } from "../config/showcase";
-import { useShowcaseProjects } from "../hooks/useShowcaseProjects";
-import type { ShowcaseProject } from "../lib/github";
+import { getShowcaseProjects, type ShowcaseProject } from "../lib/github";
 import Terminal from "./terminal/Terminal";
 import SectionHeading from "./ui/SectionHeading";
 import { ArrowDownIcon } from "./ui/Icons";
 import "./ProjectsSection.css";
 
+const projects = getShowcaseProjects();
+
 const ProjectsSection = () => {
-  const { projects, status, error, retry } = useShowcaseProjects();
   const [selectedProjectId, setSelectedProjectId] = useState<string>("");
 
   const activeProject =
@@ -105,39 +105,7 @@ const ProjectsSection = () => {
           _My projects
         </SectionHeading>
 
-        {status === "loading" ? (
-          <div className="projects__state">
-            <Terminal title="jonathanpf.dev">
-              <p className="terminal__code">
-                $ gh repo list {GITHUB_USERNAME} --topic {SHOWCASE_TOPIC}
-                <br />
-                Cargando proyectos{" "}
-                <span className="terminal__cursor" aria-hidden="true">
-                  |
-                </span>
-              </p>
-            </Terminal>
-          </div>
-        ) : null}
-
-        {status === "error" ? (
-          <div className="projects__state">
-            <Terminal title="jonathanpf.dev">
-              <p className="terminal__code projects__error">
-                ! {error ?? "No se pudieron cargar los proyectos desde GitHub."}
-              </p>
-              <button
-                type="button"
-                className="terminal__action projects__retry"
-                onClick={retry}
-              >
-                Reintentar
-              </button>
-            </Terminal>
-          </div>
-        ) : null}
-
-        {status === "success" && !activeProject ? (
+        {!activeProject ? (
           <div className="projects__state">
             <Terminal title="jonathanpf.dev">
               <p className="terminal__code">
@@ -152,9 +120,7 @@ const ProjectsSection = () => {
               </p>
             </Terminal>
           </div>
-        ) : null}
-
-        {status === "success" && activeProject ? (
+        ) : (
           <div className="projects__explorer">
             <div
               className="projects__list"
@@ -227,7 +193,7 @@ const ProjectsSection = () => {
               {renderProjectDetail(activeProject)}
             </div>
           </div>
-        ) : null}
+        )}
       </div>
     </section>
   );

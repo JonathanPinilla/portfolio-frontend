@@ -3,6 +3,7 @@ import {
   MAX_SHOWCASE_PROJECTS,
   SHOWCASE_TOPIC,
 } from "../config/showcase";
+import showcaseRepoSnapshot from "../generated/showcase-projects.json";
 
 export interface GitHubRepo {
   id: number;
@@ -138,41 +139,8 @@ export const parseGitHubRepos = (repos: GitHubRepo[]): ShowcaseProject[] => {
     .map(mapGitHubRepoToProject);
 };
 
-export class GitHubApiError extends Error {
-  status: number;
-
-  constructor(message: string, status: number) {
-    super(message);
-    this.name = "GitHubApiError";
-    this.status = status;
-  }
-}
-
-export const fetchShowcaseProjects = async (
-  signal?: AbortSignal,
-): Promise<ShowcaseProject[]> => {
-  const url = `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=pushed`;
-
-  const response = await fetch(url, {
-    signal,
-    headers: {
-      Accept: "application/vnd.github+json",
-    },
-  });
-
-  if (!response.ok) {
-    const rateLimitRemaining = response.headers.get("x-ratelimit-remaining");
-    const isRateLimited =
-      response.status === 403 && rateLimitRemaining === "0";
-
-    throw new GitHubApiError(
-      isRateLimited
-        ? "GitHub limitó temporalmente las peticiones. Inténtalo de nuevo en unos minutos."
-        : "No se pudieron cargar los proyectos desde GitHub.",
-      response.status,
-    );
-  }
-
-  const repos = (await response.json()) as GitHubRepo[];
-  return parseGitHubRepos(Array.isArray(repos) ? repos : []);
+export const getShowcaseProjects = (): ShowcaseProject[] => {
+  return parseGitHubRepos(
+    showcaseRepoSnapshot as unknown as GitHubRepo[],
+  );
 };
