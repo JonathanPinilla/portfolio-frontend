@@ -1,10 +1,13 @@
 import { skills } from "../../content/portfolio";
+import { useLocale } from "../../i18n/LocaleContext";
 import SkillIcon from "../ui/SkillIcons";
 import "./SkillsRow.css";
 
 const SkillsRow = () => {
+  const { t } = useLocale();
+
   return (
-    <ul className="skills-row" aria-label="Technologies">
+    <ul className="skills-row" aria-label={t.about.skillsLabel}>
       {skills.map((skill) => (
         <li key={skill.name} className="skills-row__item">
           <span className="skills-row__icon">

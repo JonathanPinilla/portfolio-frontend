@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { showcaseProjects, type Project } from "../content/projects";
+import { useLocale } from "../i18n/LocaleContext";
 import Terminal from "./terminal/Terminal";
 import SectionHeading from "./ui/SectionHeading";
 import { ArrowDownIcon } from "./ui/Icons";
@@ -13,6 +14,7 @@ const ActionLink = ({ href, children }: { href: string; children: ReactNode }) =
 );
 
 const ProjectsSection = () => {
+  const { locale, t } = useLocale();
   const [selectedProjectId, setSelectedProjectId] = useState<string>("");
 
   const activeProject =
@@ -26,26 +28,32 @@ const ProjectsSection = () => {
         className="projects__detail-terminal"
         footer={
           <div className="projects__actions">
-            <ActionLink href={project.repoUrl}>Ver repositorio</ActionLink>
+            <ActionLink href={project.repoUrl}>
+              {t.projects.viewRepository}
+            </ActionLink>
             {project.relatedRepos?.map((repo) => (
               <ActionLink key={repo.url} href={repo.url}>
-                {repo.label}
+                {repo.label[locale]}
               </ActionLink>
             ))}
             {project.liveUrl ? (
-              <ActionLink href={project.liveUrl}>Ver demo</ActionLink>
+              <ActionLink href={project.liveUrl}>
+                {t.projects.viewDemo}
+              </ActionLink>
             ) : null}
           </div>
         }
       >
         <p className="terminal__code">$ project --show {project.id}</p>
         <h3 className="projects__detail-title">{project.title}</h3>
-        <p className="projects__detail-description">{project.description}</p>
+        <p className="projects__detail-description">
+          {project.description[locale]}
+        </p>
 
         {project.tags.length > 0 ? (
           <ul
             className="projects__stack"
-            aria-label={`Tecnologías de ${project.title}`}
+            aria-label={t.projects.technologiesLabel(project.title)}
           >
             {project.tags.map((tag, index) => (
               <li
@@ -61,8 +69,8 @@ const ProjectsSection = () => {
         {project.highlights.length > 0 ? (
           <ul className="projects__highlights">
             {project.highlights.map((highlight) => (
-              <li key={highlight}>
-                <span aria-hidden="true">&gt;</span> {highlight}
+              <li key={highlight.en}>
+                <span aria-hidden="true">&gt;</span> {highlight[locale]}
               </li>
             ))}
           </ul>
@@ -101,7 +109,7 @@ const ProjectsSection = () => {
             <div
               className="projects__list"
               role="tablist"
-              aria-label="Proyectos destacados"
+              aria-label={t.projects.listLabel}
               aria-orientation="vertical"
             >
               {showcaseProjects.map((project, index) => {

@@ -1,10 +1,13 @@
 import { contact } from "../content/portfolio";
+import { useLocale } from "../i18n/LocaleContext";
 import Terminal from "./terminal/Terminal";
 import SectionHeading from "./ui/SectionHeading";
 import { ArrowDownIcon } from "./ui/Icons";
 import "./ContactSection.css";
 
 const ContactSection = () => {
+  const { t } = useLocale();
+
   return (
     <section
       id="contact"
@@ -34,7 +37,7 @@ const ContactSection = () => {
                   className="terminal__action"
                   href={`mailto:${contact.email}`}
                 >
-                  Enviar correo
+                  {t.contact.sendEmail}
                   <ArrowDownIcon className="icon--right" />
                 </a>
                 <a
@@ -58,12 +61,11 @@ const ContactSection = () => {
               </div>
             }
           >
-            <p className="terminal__code">&gt; ¿Trabajamos juntos?</p>
+            <p className="terminal__code">&gt; {t.contact.prompt}</p>
             <p className="contact__text">
-              Estoy abierto a nuevos retos, colaboraciones y oportunidades.
-              Escríbeme a{" "}
-              <a href={`mailto:${contact.email}`}>{contact.email}</a> y te
-              responderé lo antes posible.
+              {t.contact.text}{" "}
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>{" "}
+              {t.contact.reply}
             </p>
           </Terminal>
         </div>

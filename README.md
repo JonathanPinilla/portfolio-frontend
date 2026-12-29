@@ -61,6 +61,14 @@ The projects in **My projects** are defined in [`src/content/projects.ts`](src/c
 
 The list is kept in code on purpose. Loading it from the GitHub API in the browser stops working once GitHub's unauthenticated rate limit (60 requests per hour per IP) is reached.
 
+### 🌐 Languages
+
+The site is available in **English** (the default) and **Spanish**. Visitors switch languages with the toggle in the header, and their choice is remembered in the browser (`localStorage`).
+
+- UI copy lives in [`src/i18n/en.ts`](src/i18n/en.ts) and [`src/i18n/es.ts`](src/i18n/es.ts). `en.ts` is the source of truth and `es.ts` is typed against it, so TypeScript reports any missing or extra key.
+- Translatable content (navigation labels, project descriptions, highlights and repository links) is stored per locale as `{ en, es }` in [`src/content/portfolio.ts`](src/content/portfolio.ts) and [`src/content/projects.ts`](src/content/projects.ts).
+- Terminal-styled titles such as `_About me`, `_My projects`, `[STACK]` or the process-diagram steps are part of the site's theme and stay in English in both languages.
+
 ### 📜 Available Scripts
 
 | Command | Description |
