@@ -80,6 +80,12 @@ export const showcaseProjects: Project[] = [
       "Backend y frontend de una tienda electrónica construidos con Clean Architecture: dominio, casos de uso, adaptadores MongoDB y API reactiva documentada con OpenAPI.",
     repoUrl:
       "https://github.com/JonathanPinilla/EnterpriseArchElectronics",
+    relatedRepos: [
+      {
+        label: "Frontend Angular",
+        url: "https://github.com/JonathanPinilla/ElectronicArchAngular",
+      },
+    ],
     tags: ["Java", "Spring Boot", "WebFlux", "MongoDB", "Angular"],
     highlights: [
       "Cinco módulos Gradle: modelo, casos de uso, repositorio, web y aplicación",
@@ -96,5 +102,43 @@ export const showcaseProjects: Project[] = [
     liveUrl: "https://jonathanpinilla.github.io/HeroesSilenciosos/",
     tags: ["Unity", "WebGL", "GitHub Pages"],
     highlights: ["Demo en vivo publicada en GitHub Pages"],
+  },
+  {
+    id: "reactive-apis",
+    title: "Reactive Inventory & Players APIs",
+    description:
+      "Dos microservicios reactivos de gestión de inventario y jugadores: el servicio de inventario publica eventos en RabbitMQ al equipar o desequipar armadura, y el servicio de jugadores los consume.",
+    repoUrl: "https://github.com/JonathanPinilla/ReactiveInventoriAPI",
+    relatedRepos: [
+      {
+        label: "Players API",
+        url: "https://github.com/JonathanPinilla/ReactivePlayersAPI",
+      },
+    ],
+    tags: ["Java", "Spring Boot", "WebFlux", "RabbitMQ", "MongoDB"],
+    highlights: [
+      "Comunicación dirigida por eventos con RabbitMQ",
+      "Persistencia reactiva con MongoDB",
+      "Tests por caso de uso en ambos servicios",
+    ],
+  },
+  {
+    id: "bingo",
+    title: "Bingo Game",
+    description:
+      "Juego de bingo full-stack desarrollado como trabajo final de la Cantera nivel 2 de Sofka University, con backend en Spring Boot y MySQL, servicio de usuarios en Node.js con MongoDB Atlas y frontend en Angular.",
+    repoUrl: "https://github.com/JonathanPinilla/finalWorkCanteraSofka",
+    relatedRepos: [
+      {
+        label: "Frontend Angular",
+        url: "https://github.com/JonathanPinilla/AngularFrontBingoGame",
+      },
+    ],
+    tags: ["Java", "Spring Boot", "MySQL", "Node.js", "Angular"],
+    highlights: [
+      "Backend del juego en Spring Boot con MySQL",
+      "Servicio de usuarios en Node.js con MongoDB Atlas",
+      "Frontend Angular para jugar",
+    ],
   },
 ];
