@@ -1,10 +1,12 @@
+import Link from "../router/Link";
+
 interface HeaderButtonProps {
   text: string;
-  href: string;
+  to: string;
   active?: boolean;
 }
 
-const HeaderButton = ({ text, href, active = false }: HeaderButtonProps) => {
+const HeaderButton = ({ text, to, active = false }: HeaderButtonProps) => {
   const className = [
     "header-button",
     active ? "header-button--active" : null,
@@ -13,13 +15,13 @@ const HeaderButton = ({ text, href, active = false }: HeaderButtonProps) => {
     .join(" ");
 
   return (
-    <a
+    <Link
       className={className}
-      href={href}
-      aria-current={active ? "location" : undefined}
+      to={to}
+      aria-current={active ? "page" : undefined}
     >
       {text}
-    </a>
+    </Link>
   );
 };
 
