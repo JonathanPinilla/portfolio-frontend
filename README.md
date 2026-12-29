@@ -55,6 +55,12 @@ pnpm install
 pnpm dev
 ```
 
+### 🗂️ Showcase Projects
+
+The projects in **My projects** are defined in [`src/content/projects.ts`](src/content/projects.ts). To add, remove or reorder a project, edit the `showcaseProjects` array in that file. Each entry has a title, description, repository link, technologies, highlights, an optional live demo link and optional links to related repositories.
+
+The list is kept in code on purpose. Loading it from the GitHub API in the browser stops working once GitHub's unauthenticated rate limit (60 requests per hour per IP) is reached.
+
 ### 📜 Available Scripts
 
 | Command | Description |

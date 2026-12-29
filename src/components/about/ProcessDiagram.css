@@ -1,0 +1,28 @@
+.process-diagram {
+  width: 100%;
+  max-width: 75.875rem;
+  margin-inline: auto;
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.process-diagram svg {
+  display: block;
+  width: 100%;
+  min-width: 42.5rem;
+  height: auto;
+}
+
+.process-diagram__label {
+  fill: var(--color-text-body);
+  font-family: var(--font-sans);
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .process-diagram {
+    margin-inline: calc(var(--space-4) * -1);
+    width: calc(100% + var(--space-8));
+  }
+}
