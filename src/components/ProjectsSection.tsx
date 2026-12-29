@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { GITHUB_USERNAME, SHOWCASE_TOPIC } from "../config/showcase";
-import { getShowcaseProjects, type ShowcaseProject } from "../lib/github";
+import { useShowcaseProjects } from "../hooks/useShowcaseProjects";
+import type { ShowcaseProject } from "../lib/github";
 import Terminal from "./terminal/Terminal";
 import SectionHeading from "./ui/SectionHeading";
 import { ArrowDownIcon } from "./ui/Icons";
 import "./ProjectsSection.css";
 
-const projects = getShowcaseProjects();
-
 const ProjectsSection = () => {
+  const { projects, settled } = useShowcaseProjects();
   const [selectedProjectId, setSelectedProjectId] = useState<string>("");
 
   const activeProject =
@@ -105,22 +105,39 @@ const ProjectsSection = () => {
           _My projects
         </SectionHeading>
 
-        {!activeProject ? (
+        {!settled && !activeProject ? (
           <div className="projects__state">
             <Terminal title="jonathanpf.dev">
               <p className="terminal__code">
                 $ gh repo list {GITHUB_USERNAME} --topic {SHOWCASE_TOPIC}
                 <br />
-                0 repositorios encontrados.
+                Cargando proyectos{" "}
+                <span className="terminal__cursor" aria-hidden="true">
+                  |
+                </span>
+              </p>
+            </Terminal>
+          </div>
+        ) : null}
+
+        {settled && !activeProject ? (
+          <div className="projects__state">
+            <Terminal title="jonathanpf.dev">
+              <p className="terminal__code">
+                $ gh repo list {GITHUB_USERNAME} --topic {SHOWCASE_TOPIC}
+                <br />0 repositorios encontrados.
               </p>
               <p className="projects__empty-hint">
                 Añade el topic{" "}
                 <code className="projects__inline-code">{SHOWCASE_TOPIC}</code>{" "}
-                a un repositorio en GitHub para mostrarlo aquí.
+                a un repositorio en GitHub para mostrarlo aquí. La lista se
+                actualiza automáticamente cada hora.
               </p>
             </Terminal>
           </div>
-        ) : (
+        ) : null}
+
+        {activeProject ? (
           <div className="projects__explorer">
             <div
               className="projects__list"
@@ -193,7 +210,7 @@ const ProjectsSection = () => {
               {renderProjectDetail(activeProject)}
             </div>
           </div>
-        )}
+        ) : null}
       </div>
     </section>
   );

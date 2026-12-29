@@ -65,13 +65,18 @@ gh repo edit OWNER/REPO --add-topic portfolio-showcase
 
 Or add it from the repository page under **About → Topics**. Remove the topic to hide the project again. Up to 5 flagged repositories are shown, ordered by stars and most recent push.
 
-The snapshot lives in [`src/generated/showcase-projects.json`](src/generated/showcase-projects.json) and is refreshed by the [Sync showcase projects](.github/workflows/sync-showcase.yml) GitHub Actions workflow every hour (and on manual dispatch) using the workflow's `GITHUB_TOKEN`. To refresh it locally:
+Visitors never call the GitHub API, so its unauthenticated rate limit cannot break the section. The list comes from two layers:
+
+1. **Bundled snapshot** – [`src/generated/showcase-projects.json`](src/generated/showcase-projects.json) is committed to the repository and ships with every build, so the site always has a working list.
+2. **Live list** – the [Sync showcase projects](.github/workflows/sync-showcase.yml) GitHub Actions workflow regenerates the snapshot every hour and publishes it to the `showcase-data` branch. When the page opens, the site loads that file from the branch and falls back to the bundled snapshot if it can't.
+
+`master` is protected, which is why the workflow publishes to a separate branch instead of committing to `master`. To refresh the bundled snapshot locally:
 
 ```bash
 pnpm sync:projects
 ```
 
-You can set `GITHUB_TOKEN` (or `GH_TOKEN`) in your environment to use the authenticated rate limit, or trigger the workflow on GitHub with **Actions → Sync showcase projects → Run workflow**.
+Set `GITHUB_TOKEN` (or `GH_TOKEN`) in your environment to use the authenticated rate limit, or trigger the workflow on GitHub with **Actions → Sync showcase projects → Run workflow**.
 
 The flag name, GitHub username and limit live in [`src/config/showcase.ts`](src/config/showcase.ts).
 
