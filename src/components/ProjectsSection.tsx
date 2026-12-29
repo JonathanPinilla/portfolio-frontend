@@ -1,30 +1,27 @@
 import { useState } from "react";
-import { GITHUB_USERNAME, SHOWCASE_TOPIC } from "../config/showcase";
-import { useShowcaseProjects } from "../hooks/useShowcaseProjects";
-import type { ShowcaseProject } from "../lib/github";
+import { showcaseProjects, type Project } from "../content/projects";
 import Terminal from "./terminal/Terminal";
 import SectionHeading from "./ui/SectionHeading";
 import { ArrowDownIcon } from "./ui/Icons";
 import "./ProjectsSection.css";
 
 const ProjectsSection = () => {
-  const { projects, settled } = useShowcaseProjects();
   const [selectedProjectId, setSelectedProjectId] = useState<string>("");
 
   const activeProject =
-    projects.find((project) => project.id === selectedProjectId) ??
-    projects[0];
+    showcaseProjects.find((project) => project.id === selectedProjectId) ??
+    showcaseProjects[0];
 
-  const renderProjectDetail = (project: ShowcaseProject) => {
+  const renderProjectDetail = (project: Project) => {
     return (
       <Terminal
-        title={`jonathanpf.dev/${project.repoName}`}
+        title={`jonathanpf.dev/${project.id}`}
         className="projects__detail-terminal"
         footer={
           <div className="projects__actions">
             <a
               className="terminal__action"
-              href={project.repoHref}
+              href={project.repoUrl}
               target="_blank"
               rel="noreferrer"
             >
@@ -45,23 +42,21 @@ const ProjectsSection = () => {
           </div>
         }
       >
-        <p className="terminal__code">$ project --show {project.repoName}</p>
+        <p className="terminal__code">$ project --show {project.id}</p>
         <h3 className="projects__detail-title">{project.title}</h3>
         <p className="projects__detail-description">{project.description}</p>
 
-        {project.language || project.stack.length > 0 ? (
+        {project.tags.length > 0 ? (
           <ul
             className="projects__stack"
             aria-label={`Tecnologías de ${project.title}`}
           >
-            {project.language ? (
-              <li className="projects__tag projects__tag--language">
-                {project.language}
-              </li>
-            ) : null}
-            {project.stack.map((technology) => (
-              <li key={technology} className="projects__tag">
-                {technology}
+            {project.tags.map((tag, index) => (
+              <li
+                key={tag}
+                className={`projects__tag${index === 0 ? " projects__tag--language" : ""}`}
+              >
+                {tag}
               </li>
             ))}
           </ul>
@@ -105,38 +100,6 @@ const ProjectsSection = () => {
           _My projects
         </SectionHeading>
 
-        {!settled && !activeProject ? (
-          <div className="projects__state">
-            <Terminal title="jonathanpf.dev">
-              <p className="terminal__code">
-                $ gh repo list {GITHUB_USERNAME} --topic {SHOWCASE_TOPIC}
-                <br />
-                Cargando proyectos{" "}
-                <span className="terminal__cursor" aria-hidden="true">
-                  |
-                </span>
-              </p>
-            </Terminal>
-          </div>
-        ) : null}
-
-        {settled && !activeProject ? (
-          <div className="projects__state">
-            <Terminal title="jonathanpf.dev">
-              <p className="terminal__code">
-                $ gh repo list {GITHUB_USERNAME} --topic {SHOWCASE_TOPIC}
-                <br />0 repositorios encontrados.
-              </p>
-              <p className="projects__empty-hint">
-                Añade el topic{" "}
-                <code className="projects__inline-code">{SHOWCASE_TOPIC}</code>{" "}
-                a un repositorio en GitHub para mostrarlo aquí. La lista se
-                actualiza automáticamente cada hora.
-              </p>
-            </Terminal>
-          </div>
-        ) : null}
-
         {activeProject ? (
           <div className="projects__explorer">
             <div
@@ -145,7 +108,7 @@ const ProjectsSection = () => {
               aria-label="Proyectos destacados"
               aria-orientation="vertical"
             >
-              {projects.map((project, index) => {
+              {showcaseProjects.map((project, index) => {
                 const isActive = project.id === activeProject.id;
                 const tabId = `project-tab-${project.id}`;
                 const panelId = `project-panel-${project.id}`;
@@ -164,14 +127,15 @@ const ProjectsSection = () => {
                     onKeyDown={(event) => {
                       const nextIndex =
                         event.key === "ArrowDown"
-                          ? (index + 1) % projects.length
+                          ? (index + 1) % showcaseProjects.length
                           : event.key === "ArrowUp"
-                            ? (index - 1 + projects.length) % projects.length
+                            ? (index - 1 + showcaseProjects.length) %
+                              showcaseProjects.length
                             : null;
 
                       if (nextIndex !== null) {
                         event.preventDefault();
-                        const nextProject = projects[nextIndex];
+                        const nextProject = showcaseProjects[nextIndex];
                         setSelectedProjectId(nextProject.id);
                         document
                           .getElementById(`project-tab-${nextProject.id}`)
@@ -187,9 +151,7 @@ const ProjectsSection = () => {
                         {project.title}
                       </span>
                       <span className="projects__item-meta">
-                        {project.language ??
-                          project.stack.slice(0, 2).join(" · ") ??
-                          project.repoName}
+                        {project.tags.slice(0, 2).join(" · ")}
                       </span>
                     </span>
                     <span className="projects__item-arrow" aria-hidden="true">
