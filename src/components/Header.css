@@ -1,0 +1,60 @@
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 100%;
+  pointer-events: none;
+}
+
+.site-header nav {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+.header-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--header-height);
+  padding: var(--space-1) var(--space-4);
+  border: 0;
+  background-color: var(--color-nav-bg);
+  color: var(--color-nav-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-nav);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.header-button:hover {
+  background-color: var(--color-nav-bg-hover);
+  color: var(--color-white);
+}
+
+.header-button--active {
+  background-color: var(--color-nav-active-bg);
+  color: var(--color-nav-active-text);
+}
+
+.header-button--active:hover {
+  background-color: var(--color-nav-active-bg);
+  color: var(--color-nav-active-text);
+}
+
+.header-button:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 480px) {
+  .header-button {
+    padding: var(--space-1) 0.625rem;
+    font-size: 0.8125rem;
+  }
+}

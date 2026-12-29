@@ -55,6 +55,18 @@ pnpm install
 pnpm dev
 ```
 
+### 🗂️ Showcase Projects from GitHub
+
+The **My projects** section loads your public repositories dynamically from the GitHub API. A repository appears in the portfolio when it carries the GitHub topic **`portfolio-showcase`**:
+
+```bash
+gh repo edit OWNER/REPO --add-topic portfolio-showcase
+```
+
+Or add it from the repository page under **About → Topics**. Remove the topic to hide the project again — no code changes or redeploy needed. Up to 5 flagged repositories are shown, ordered by stars and most recent push.
+
+The flag name, GitHub username, limit and cache duration live in [`src/config/showcase.ts`](src/config/showcase.ts).
+
 ### 📜 Available Scripts
 
 | Command | Description |

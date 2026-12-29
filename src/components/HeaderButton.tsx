@@ -1,15 +1,26 @@
-import type React from "react";
-
-interface Props {
+interface HeaderButtonProps {
   text: string;
+  href: string;
+  active?: boolean;
 }
 
-const HeaderButton: React.FC<Props> = ({text}) => {
+const HeaderButton = ({ text, href, active = false }: HeaderButtonProps) => {
+  const className = [
+    "header-button",
+    active ? "header-button--active" : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <button className="header-button">
-    {text}
-    </button>
-  )
-}
+    <a
+      className={className}
+      href={href}
+      aria-current={active ? "location" : undefined}
+    >
+      {text}
+    </a>
+  );
+};
 
 export default HeaderButton;
