@@ -11,10 +11,6 @@
 
 .contact__text {
   margin-top: var(--space-3);
-  color: var(--color-text-body);
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-relaxed);
 }
 
 .contact__actions {

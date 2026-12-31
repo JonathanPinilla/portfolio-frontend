@@ -13,70 +13,79 @@ const ActionLink = ({ href, children }: { href: string; children: ReactNode }) =
   </a>
 );
 
-const ProjectsSection = () => {
+const ProjectDetail = ({ project }: { project: Project }) => {
   const { locale, t } = useLocale();
-  const [selectedProjectId, setSelectedProjectId] = useState<string>("");
+
+  return (
+    <Terminal
+      title={`jonathanpf.dev/${project.id}`}
+      className="projects__detail-terminal"
+      footer={
+        <div className="projects__actions">
+          <ActionLink href={project.repoUrl}>
+            {t.projects.viewRepository}
+          </ActionLink>
+          {project.relatedRepos?.map((repo) => (
+            <ActionLink key={repo.url} href={repo.url}>
+              {repo.label[locale]}
+            </ActionLink>
+          ))}
+          {project.liveUrl ? (
+            <ActionLink href={project.liveUrl}>
+              {t.projects.viewDemo}
+            </ActionLink>
+          ) : null}
+        </div>
+      }
+    >
+      <p className="terminal__code">$ project --show {project.id}</p>
+      <h3 className="projects__detail-title">{project.title}</h3>
+      <p className="body-text">{project.description[locale]}</p>
+
+      {project.tags.length > 0 ? (
+        <ul
+          className="projects__stack"
+          aria-label={t.projects.technologiesLabel(project.title)}
+        >
+          {project.tags.map((tag, index) => (
+            <li
+              key={tag}
+              className={`projects__tag${index === 0 ? " projects__tag--language" : ""}`}
+            >
+              {tag}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {project.highlights.length > 0 ? (
+        <ul className="projects__highlights">
+          {project.highlights.map((highlight) => (
+            <li key={highlight.en}>
+              <span aria-hidden="true">&gt;</span> {highlight[locale]}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </Terminal>
+  );
+};
+
+const ProjectsSection = () => {
+  const { t } = useLocale();
+  const [selectedProjectId, setSelectedProjectId] = useState("");
 
   const activeProject =
     showcaseProjects.find((project) => project.id === selectedProjectId) ??
     showcaseProjects[0];
 
-  const renderProjectDetail = (project: Project) => {
-    return (
-      <Terminal
-        title={`jonathanpf.dev/${project.id}`}
-        className="projects__detail-terminal"
-        footer={
-          <div className="projects__actions">
-            <ActionLink href={project.repoUrl}>
-              {t.projects.viewRepository}
-            </ActionLink>
-            {project.relatedRepos?.map((repo) => (
-              <ActionLink key={repo.url} href={repo.url}>
-                {repo.label[locale]}
-              </ActionLink>
-            ))}
-            {project.liveUrl ? (
-              <ActionLink href={project.liveUrl}>
-                {t.projects.viewDemo}
-              </ActionLink>
-            ) : null}
-          </div>
-        }
-      >
-        <p className="terminal__code">$ project --show {project.id}</p>
-        <h3 className="projects__detail-title">{project.title}</h3>
-        <p className="projects__detail-description">
-          {project.description[locale]}
-        </p>
+  const selectAdjacentProject = (index: number, offset: number) => {
+    const nextIndex =
+      (index + offset + showcaseProjects.length) % showcaseProjects.length;
+    const nextProject = showcaseProjects[nextIndex];
 
-        {project.tags.length > 0 ? (
-          <ul
-            className="projects__stack"
-            aria-label={t.projects.technologiesLabel(project.title)}
-          >
-            {project.tags.map((tag, index) => (
-              <li
-                key={tag}
-                className={`projects__tag${index === 0 ? " projects__tag--language" : ""}`}
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        {project.highlights.length > 0 ? (
-          <ul className="projects__highlights">
-            {project.highlights.map((highlight) => (
-              <li key={highlight.en}>
-                <span aria-hidden="true">&gt;</span> {highlight[locale]}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </Terminal>
-    );
+    setSelectedProjectId(nextProject.id);
+    document.getElementById(`project-tab-${nextProject.id}`)?.focus();
   };
 
   return (
@@ -114,37 +123,31 @@ const ProjectsSection = () => {
             >
               {showcaseProjects.map((project, index) => {
                 const isActive = project.id === activeProject.id;
-                const tabId = `project-tab-${project.id}`;
-                const panelId = `project-panel-${project.id}`;
 
                 return (
                   <button
                     key={project.id}
-                    id={tabId}
+                    id={`project-tab-${project.id}`}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    aria-controls={panelId}
+                    aria-controls={`project-panel-${project.id}`}
                     tabIndex={isActive ? 0 : -1}
                     className={`projects__item${isActive ? " projects__item--active" : ""}`}
                     onClick={() => setSelectedProjectId(project.id)}
                     onKeyDown={(event) => {
-                      const nextIndex =
-                        event.key === "ArrowDown"
-                          ? (index + 1) % showcaseProjects.length
-                          : event.key === "ArrowUp"
-                            ? (index - 1 + showcaseProjects.length) %
-                              showcaseProjects.length
-                            : null;
-
-                      if (nextIndex !== null) {
-                        event.preventDefault();
-                        const nextProject = showcaseProjects[nextIndex];
-                        setSelectedProjectId(nextProject.id);
-                        document
-                          .getElementById(`project-tab-${nextProject.id}`)
-                          ?.focus();
+                      if (
+                        event.key !== "ArrowDown" &&
+                        event.key !== "ArrowUp"
+                      ) {
+                        return;
                       }
+
+                      event.preventDefault();
+                      selectAdjacentProject(
+                        index,
+                        event.key === "ArrowDown" ? 1 : -1,
+                      );
                     }}
                   >
                     <span className="projects__item-index" aria-hidden="true">
@@ -173,7 +176,7 @@ const ProjectsSection = () => {
               className="projects__detail"
               key={activeProject.id}
             >
-              {renderProjectDetail(activeProject)}
+              <ProjectDetail project={activeProject} />
             </div>
           </div>
         ) : null}

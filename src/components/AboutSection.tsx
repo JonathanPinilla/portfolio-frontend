@@ -30,7 +30,7 @@ const AboutSection = () => {
 
           <div className="about__profile">
             <p className="about__command">$ profile --role</p>
-            <p className="about__text">
+            <p className="body-text">
               <HighlightedText text={t.about.profile} />
             </p>
           </div>
@@ -56,14 +56,14 @@ const AboutSection = () => {
             <h3 className="about__label">
               [STACK] Java / Spring Boot · Angular · Rust
             </h3>
-            <p className="about__text">
+            <p className="body-text">
               <HighlightedText text={t.about.stack} />
             </p>
           </div>
           <ProcessDiagram />
         </div>
 
-        <div className="about__observability glass-panel">
+        <div className="about__observability">
           <p className="about__status">
             $ ops --health
             <br />
@@ -75,18 +75,18 @@ const AboutSection = () => {
             <br />
             alerts: configured
           </p>
-          <p className="about__text">{t.about.observability}</p>
+          <p className="body-text">{t.about.observability}</p>
         </div>
 
         <div className="about__principles">
           <article className="about__principle">
             <h3 className="about__label">[AI] Integrated</h3>
-            <p className="about__text">{t.about.ai}</p>
+            <p className="body-text">{t.about.ai}</p>
           </article>
 
           <article className="about__principle">
             <h3 className="about__label">[ARCH]</h3>
-            <p className="about__text">{t.about.arch}</p>
+            <p className="body-text">{t.about.arch}</p>
           </article>
         </div>
       </div>

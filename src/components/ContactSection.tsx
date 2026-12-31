@@ -62,7 +62,7 @@ const ContactSection = () => {
             }
           >
             <p className="terminal__code">&gt; {t.contact.prompt}</p>
-            <p className="contact__text">
+            <p className="contact__text body-text">
               {t.contact.text}{" "}
               <a href={`mailto:${contact.email}`}>{contact.email}</a>{" "}
               {t.contact.reply}

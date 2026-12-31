@@ -6,8 +6,6 @@
 }
 
 .home__inner {
-  position: relative;
-  z-index: 1;
   width: min(100% - 3rem, var(--layout-home-width));
 }
 

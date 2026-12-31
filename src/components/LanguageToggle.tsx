@@ -13,13 +13,7 @@ const LanguageToggle = () => {
     <div className="language-toggle" role="group" aria-label={t.language.label}>
       {locales.map((code) => {
         const isActive = code === locale;
-        const className = [
-          "header-button",
-          "language-toggle__option",
-          isActive ? "header-button--active" : null,
-        ]
-          .filter(Boolean)
-          .join(" ");
+        const className = `header-button language-toggle__option${isActive ? " header-button--active" : ""}`;
 
         return (
           <button

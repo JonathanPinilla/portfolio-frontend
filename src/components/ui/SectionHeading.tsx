@@ -17,14 +17,9 @@ const SectionHeading = ({
   size = "lg",
   className,
 }: SectionHeadingProps) => {
-  const classes = [
-    "section-heading",
-    `section-heading--${align}`,
-    `section-heading--${size}`,
-    className,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const classes = `section-heading section-heading--${align} section-heading--${size}${
+    className ? ` ${className}` : ""
+  }`;
 
   return (
     <Heading id={id} className={classes}>
