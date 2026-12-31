@@ -7,12 +7,7 @@ interface HeaderButtonProps {
 }
 
 const HeaderButton = ({ text, to, active = false }: HeaderButtonProps) => {
-  const className = [
-    "header-button",
-    active ? "header-button--active" : null,
-  ]
-    .filter(Boolean)
-    .join(" ");
+  const className = `header-button${active ? " header-button--active" : ""}`;
 
   return (
     <Link

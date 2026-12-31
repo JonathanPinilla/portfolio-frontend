@@ -123,13 +123,6 @@
   line-height: var(--line-height-tight);
 }
 
-.projects__detail-description {
-  color: var(--color-text-body);
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-relaxed);
-}
-
 .projects__stack {
   display: flex;
   flex-wrap: wrap;

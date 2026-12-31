@@ -4,14 +4,14 @@
 
 @font-face {
   font-family: "JetBrainsMonoNerd";
-  src: url("../assets/fonts/JetBrainsMonoNerdFont-Regular.ttf")
-    format("truetype");
+  src: url("../assets/fonts/JetBrainsMonoNerdFont-Regular.woff2")
+    format("woff2");
   font-display: swap;
 }
 
 @font-face {
   font-family: "SpaceMonoNerd";
-  src: url("../assets/fonts/SpaceMonoNerdFont-Regular.ttf") format("truetype");
+  src: url("../assets/fonts/SpaceMonoNerdFont-Regular.woff2") format("woff2");
   font-display: swap;
 }
 

@@ -1,6 +1,4 @@
 import type { ReactNode } from "react";
-import TerminalBody from "./TerminalBody";
-import TerminalHeader from "./TerminalHeader";
 import "./Terminal.css";
 
 interface TerminalProps {
@@ -11,12 +9,14 @@ interface TerminalProps {
 }
 
 const Terminal = ({ title, children, footer, className }: TerminalProps) => {
-  const classes = ["terminal", className].filter(Boolean).join(" ");
+  const classes = className ? `terminal ${className}` : "terminal";
 
   return (
     <div className={classes}>
-      <TerminalHeader title={title} />
-      <TerminalBody>{children}</TerminalBody>
+      <div className="terminal__header">
+        <span className="terminal__title">{title}</span>
+      </div>
+      <div className="terminal__body">{children}</div>
       {footer ? <div className="terminal__footer">{footer}</div> : null}
     </div>
   );

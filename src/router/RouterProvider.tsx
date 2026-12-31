@@ -44,12 +44,13 @@ const RouterProvider = ({ children }: RouterProviderProps) => {
   }, [pathname]);
 
   const navigate = useCallback((path: string) => {
-    if (path !== window.location.pathname) {
-      window.history.pushState(null, "", path);
-      setPathname(path);
+    if (path === window.location.pathname) {
+      scrollToTop();
+      return;
     }
 
-    scrollToTop();
+    window.history.pushState(null, "", path);
+    setPathname(path);
   }, []);
 
   const section = sectionFromPathname(pathname);

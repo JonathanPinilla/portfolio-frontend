@@ -1,6 +1,7 @@
 import { contact } from "../content/portfolio";
 import { useLocale } from "../i18n/LocaleContext";
 import Link from "../router/Link";
+import { sectionPaths } from "../router/paths";
 import Terminal from "./terminal/Terminal";
 import { ArrowDownIcon, GitHubIcon, LinkedInIcon } from "./ui/Icons";
 import "./HomeSection.css";
@@ -53,7 +54,7 @@ const HomeSection = () => {
           <Terminal
             title="jonathanpf.dev"
             footer={
-              <Link className="terminal__action" to="/projects">
+              <Link className="terminal__action" to={sectionPaths.projects}>
                 {t.home.viewProjects}
                 <ArrowDownIcon className="icon--right" />
               </Link>

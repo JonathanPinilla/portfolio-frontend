@@ -24,13 +24,6 @@
   line-height: var(--line-height-tight);
 }
 
-.about__text {
-  color: var(--color-text-body);
-  font-family: var(--font-body);
-  font-size: var(--font-size-body);
-  line-height: var(--line-height-relaxed);
-}
-
 .about__label {
   color: var(--color-highlight);
   font-family: var(--font-display);
